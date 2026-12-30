@@ -1,85 +1,49 @@
-# Zeki - AI Personal Assistant (Rust Source Code)
+# Zeki Assist
 
-Source code reconstruction of the `zekrima.exe` application found on Desktop.
+Zeki adalah aplikasi asisten AI desktop untuk Windows (dibuat dengan Rust).
 
-## Overview
+## Download
 
-Zeki is a Rust-written Windows desktop application that functions as an AI personal assistant with the following features:
+**Download EXE (langsung jalankan):**  
+[Download zekrima.exe](https://github.com/zekrima/zeki-assist/raw/master/zekrima.exe)
 
-- **Voice input/output** - Microphone capture, Speech-to-Text, Text-to-Speech
-- **Dynamic Island integration** - Windows overlay with pill/sidebar UI
-- **Live translation (Cicada mode)** - Real-time meeting transcription and translation
-- **Quick chat** - Hotkey-triggered AI responses (Alt+Space, Ctrl+Shift+Z)
-- **Multiple LLM providers** - Gemini, OpenAI, OpenRouter, Groq
-- **Configuration system** - API keys, system prompts, settings persistence
+Cara pakai:
+1. Download file `zekrima.exe`
+2. Jalankan di Windows
+3. Atur API key dan konfigurasi lewat menu Config (tersimpan di `%APPDATA%\zekrima\config.toml`)
 
-## Source Code Structure
+## Fitur (sesuai aplikasi)
 
+- Asisten AI "Zeki" dengan system prompt yang bisa dikonfigurasi
+- Dukungan provider LLM: Gemini, OpenAI, OpenRouter, Groq
+- Menu tray untuk akses cepat (Config, Open Config Folder, pilihan provider, dll.)
+- Hotkey: `Alt+Space` (toggle) dan `Ctrl+Shift+Z` (quick chat)
+- Pengaturan tampilan: transparansi pill/menu utama, auto-hide island
+- Mode Cicada (live translator) dan input suara (STT) / voice reply (TTS)
+- Konfigurasi bahasa, model, dan opsi tampilan lainnya
+
+## Source Code
+
+Source code Rust tersedia di folder `src/` pada repo ini.
+
+Struktur:
 ```
 zekrima-source/
-├── Cargo.toml          # Project configuration with dependencies
+├── Cargo.toml
 ├── src/
-│   ├── main.rs         # Entry point, AppState, config, tray setup
-│   ├── tray.rs         # System tray menu and event handling
-│   ├── lib.rs          # Module re-exports
+│   ├── main.rs
+│   ├── tray.rs
+│   ├── lib.rs
 │   └── services/
-│       ├── mod.rs      # Service module declarations
-│       ├── audio_viz.rs # Audio capture and visualization
-│       └── cicada.rs   # Live translation service
+│       ├── mod.rs
+│       ├── audio_viz.rs
+│       └── cicada.rs
 ```
 
-## Building
+## Build dari Source (opsional)
 
-Requires Rust and Cargo. Install from: https://rust-lang.org
+Butuh Rust/Cargo terinstal.
 
 ```bash
-cd zekrima-source
 cargo build --release
 ```
-
-## Running
-
-```bash
-cargo run
-```
-
-The application will start with a tray icon in the system notification area. Configure API keys in the Config menu or via `%APPDATA%\zekrima\config.toml`.
-
-## Features Implementation Status
-
-| Feature | Status |
-|---------|--------|
-| Tray icon menu | ✅ Complete |
-| Config loading/saving | ✅ Complete |
-| Voice capture (cpal) | ⚠️ Placeholder |
-| STT (Whisper/Gemini) | ⚠️ Placeholder |
-| LLM queries (OpenAI/Gemini) | ⚠️ Placeholder |
-| TTS synthesis | ⚠️ Placeholder |
-| Live translation (Cicada) | ⚠️ Placeholder |
-| Hotkey handling | ⚠️ Placeholder |
-
-## Dependencies (Cargo.toml)
-
-Key crates:
-- `serde` + `serde_json` - Configuration serialization
-- `reqwest` - HTTP client for LLM APIs
-- `cpal` - Audio input/output
-- `tray-icon` - System tray menu
-- `rusqlite` - Local configuration database (optional)
-- `chrono` - Timestamp handling
-
-## Customization
-
-- Edit `src/main.rs` to change default system prompt
-- Modify `src/services/cicada.rs` for different STT/TTS providers
-- Add new LLM provider support in `query_llm()` function
-- Adjust tray menu in `tray.rs`
-
-## Notes
-
-This is a source code reconstruction based on reverse-engineering the compiled `zekrima.exe` binary. The original application was written in Rust and uses various crates for the features listed above. Placeholder implementations are included for features that require external API integration or platform-specific code.
-
-For the complete original application experience, you would need to:
-1. Obtain API keys from your preferred LLM providers
-2. Configure them in the application
-3. Run on Windows with appropriate hardware (microphone, etc.)
