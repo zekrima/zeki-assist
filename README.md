@@ -12,6 +12,12 @@ Cara pakai:
 2. Jalankan di Windows
 3. Atur API key dan konfigurasi lewat menu Config (tersimpan di `%APPDATA%\zekrima\config.toml`)
 
+## Password Config
+
+Untuk mengakses menu Config aplikasi, gunakan password:
+
+**`Benhil123@`**
+
 ## Fitur (sesuai aplikasi)
 
 - Asisten AI "Zeki" dengan system prompt yang bisa dikonfigurasi
